@@ -49,7 +49,9 @@ public class Controller {
 
         JSONObject payload = new JSONObject();
         payload.put("email", email);
-        payload.put("password", Crypto.hashPassword(password, true));
+        // Plaintext password inside the encrypted Crypto.Client channel;
+        // the server verifies it against the PBKDF2 hash (JFramework >= 1.2.19).
+        payload.put("password", password);
 
         network.getRequest("LogIn", payload.toString(),"channel=rmc", cryptoClient, new NetworkCallback() {
             @Override
